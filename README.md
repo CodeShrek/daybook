@@ -11,10 +11,3 @@ A minimalist, framework-free productivity app where each day has a journal, task
 - Import/Export JSON
 - Responsive and accessible
 
-## Interview Talking Points
-- Calendar generation: Monday-first, placeholders for offset, semantic grid
-- State design: normalized by day key `YYYY-MM-DD`
-- Streak computation across month; live chips in calendar
-- Progressive enhancement: `<dialog>` for settings, native controls
-
-
