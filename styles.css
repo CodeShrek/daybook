@@ -1,0 +1,92 @@
+:root {
+  --bg: #0b0f14;
+  --surface: #0f141b;
+  --surface-2: #121822;
+  --text: #e6f0ff;
+  --muted: #a9b4c7;
+  --primary: #7cd4a4;
+  --accent: #ffd166;
+  --danger: #ff6b6b;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial; color: var(--text); background: var(--bg); }
+
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+.site-header { position: sticky; top: 0; display:flex; align-items:center; gap: 14px; padding: 12px 16px; background: color-mix(in oklab, var(--surface), transparent 20%); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in oklab, var(--muted), transparent 80%); z-index: 10; }
+.brand { display:flex; align-items:center; gap: 10px; font-weight: 800; }
+.brand .logo { width: 28px; height: 28px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 8px; }
+.title { letter-spacing: .3px; }
+.actions { display:flex; align-items:center; gap: 8px; margin-left: auto; }
+.spacer { width: 8px; }
+
+button, .primary, .secondary, .ghost { font: inherit; border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; color: var(--text); }
+.primary { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.secondary { background: var(--surface-2); }
+.ghost { background: transparent; border: 1px solid color-mix(in oklab, var(--muted), transparent 70%); color: var(--muted); }
+.ghost:hover { color: var(--text); }
+.import { display:inline-flex; align-items:center; gap:6px; border:1px solid color-mix(in oklab, var(--muted), transparent 70%); border-radius:10px; padding:8px 12px; cursor:pointer; }
+.import input { display:none; }
+
+.layout { display:grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+.calendar { background: color-mix(in oklab, var(--surface), transparent 0%); border: 1px solid color-mix(in oklab, var(--muted), transparent 80%); border-radius: 16px; overflow: hidden; }
+.cal-grid { display:grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 10px; }
+.cal-weekdays { background: var(--surface-2); font-weight: 600; color: var(--muted); text-align:center; }
+.legend { display:flex; gap: 12px; padding: 10px; color: var(--muted); border-top: 1px solid color-mix(in oklab, var(--muted), transparent 85%); }
+.dot { width: 10px; height: 10px; display:inline-block; border-radius:50%; margin-right:6px; }
+.dot.habit-1 { background: #8ef6c3; }
+.dot.habit-2 { background: #9db8ff; }
+.dot.habit-3 { background: #ffd3a1; }
+.dot.journal { background: #ff95b5; }
+
+.day { background: var(--surface); border: 1px solid color-mix(in oklab, var(--muted), transparent 80%); border-radius: 12px; padding: 8px; min-height: 88px; display:flex; flex-direction:column; gap: 6px; cursor: pointer; }
+.day .date { font-weight: 700; color: var(--muted); }
+.chips { display:flex; gap: 6px; flex-wrap: wrap; }
+.chip { height: 6px; border-radius: 999px; }
+.chip.h1 { background: #8ef6c3; width: 24px; }
+.chip.h2 { background: #9db8ff; width: 24px; }
+.chip.h3 { background: #ffd3a1; width: 24px; }
+.chip.j { background: #ff95b5; width: 12px; }
+.day.selected { outline: 2px solid color-mix(in oklab, var(--primary), transparent 30%); outline-offset: 2px; }
+.day.today { border-color: color-mix(in oklab, var(--primary), transparent 40%); }
+
+.day-panel { background: color-mix(in oklab, var(--surface), transparent 0%); border: 1px solid color-mix(in oklab, var(--muted), transparent 80%); border-radius: 16px; padding: 12px; display:flex; flex-direction:column; gap: 12px; height: fit-content; position: sticky; top: 68px; }
+.panel-header { display:flex; align-items:center; justify-content:space-between; }
+.box { background: var(--surface-2); border: 1px solid color-mix(in oklab, var(--muted), transparent 80%); border-radius: 12px; padding: 10px; display:flex; flex-direction:column; gap: 8px; }
+.box-header { display:flex; align-items:baseline; justify-content:space-between; gap: 8px; }
+.box .muted { color: var(--muted); font-size: 12px; }
+textarea { width: 100%; background: var(--surface); color: var(--text); border: 1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: 10px; padding: 8px; resize: vertical; }
+
+.tasks { display:flex; flex-direction:column; gap: 8px; }
+.task { display:flex; align-items:center; gap: 8px; background: var(--surface); border: 1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: 10px; padding: 8px; }
+.task input[type="checkbox"] { width: 16px; height: 16px; }
+.task .title { flex: 1; }
+.task .remove { background: transparent; border: 1px solid color-mix(in oklab, var(--muted), transparent 70%); color: var(--muted); border-radius: 8px; padding: 4px 8px; }
+.task .remove:hover { color: var(--danger); border-color: var(--danger); }
+
+.habits { display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.habit { display:flex; align-items:center; gap: 8px; background: var(--surface); border: 1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: 10px; padding: 8px; }
+.habit .name { flex: 1; color: var(--muted); }
+.habit .value { font-weight: 800; }
+.habit input[type="range"] { width: 120px; }
+
+.stats { display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: 10px; padding: 8px; display:flex; flex-direction:column; gap: 4px; }
+.stat .label { color: var(--muted); font-size: 12px; }
+.stat .value { font-size: 20px; font-weight: 800; }
+
+dialog { border: 0; background: var(--surface); color: var(--text); border-radius: 16px; padding: 10px; width: min(540px, 92vw); }
+.settings-form { display:flex; flex-direction:column; gap: 10px; }
+.settings-form label { display:flex; flex-direction:column; gap: 6px; }
+.settings-form input { background: var(--surface-2); color: var(--text); border: 1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: 10px; padding: 8px; }
+.settings-form menu { display:flex; justify-content:flex-end; gap: 8px; }
+
+@media (max-width: 940px) {
+  .layout { grid-template-columns: 1fr; }
+  .day-panel { position: static; }
+}
+
+

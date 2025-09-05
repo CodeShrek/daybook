@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Daybook — Journal and habit tracker r" />
+    <title>Daybook — Journal • Tasks • Habits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📘</div>
+        <span class="title">Daybook</span>
+      </div>
+      <div class="actions">
+        <button id="prev-month" class="ghost" aria-label="Previous month">◀</button>
+        <div id="month-label" aria-live="polite"></div>
+        <button id="next-month" class="ghost" aria-label="Next month">▶</button>
+        <div class="spacer"></div>
+        <button id="export-btn" class="secondary">Export</button>
+        <label class="import">
+          <input id="import-input" type="file" accept="application/json" />
+          <span>Import</span>
+        </label>
+        <button id="settings-btn" class="ghost" aria-label="Open settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="calendar" aria-labelledby="cal-title">
+        <h2 id="cal-title" class="visually-hidden">Calendar</h2>
+        <div class="cal-grid cal-weekdays" aria-hidden="true">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="cal-grid" id="cal-days" role="grid" aria-label="Month days"></div>
+        <div class="legend">
+          <span><span class="dot habit-1"></span>Habit 1</span>
+          <span><span class="dot habit-2"></span>Habit 2</span>
+          <span><span class="dot habit-3"></span>Habit 3</span>
+          <span><span class="dot journal"></span>Journal</span>
+        </div>
+      </section>
+
+      <aside class="day-panel" aria-labelledby="day-title">
+        <div class="panel-header">
+          <h2 id="day-title">Today</h2>
+          <button id="clear-day" class="ghost" aria-label="Clear this day">Clear</button>
+        </div>
+
+        <section class="box" aria-labelledby="journal-title">
+          <div class="box-header">
+            <h3 id="journal-title">Journal</h3>
+            <span class="muted">Free-form notes</span>
+          </div>
+          <textarea id="journal" rows="6" placeholder="Write your thoughts..."></textarea>
+        </section>
+
+        <section class="box" aria-labelledby="tasks-title">
+          <div class="box-header">
+            <h3 id="tasks-title">Tasks</h3>
+            <button id="add-task" class="ghost">＋</button>
+          </div>
+          <ul id="task-list" class="tasks" role="list"></ul>
+        </section>
+
+        <section class="box" aria-labelledby="habits-title">
+          <div class="box-header">
+            <h3 id="habits-title">Habits</h3>
+            <button id="edit-habits" class="ghost">Edit</button>
+          </div>
+          <div id="habits" class="habits"></div>
+        </section>
+
+        <section class="box" aria-labelledby="stats-title">
+          <div class="box-header">
+            <h3 id="stats-title">Stats</h3>
+            <span class="muted">Streaks & completion</span>
+          </div>
+          <div id="stats" class="stats"></div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-form">
+        <h3 id="settings-title">Settings</h3>
+        <label>Habit 1 name <input id="h1-name" type="text" placeholder="e.g., Exercise" /></label>
+        <label>Habit 2 name <input id="h2-name" type="text" placeholder="e.g., Read" /></label>
+        <label>Habit 3 name <input id="h3-name" type="text" placeholder="e.g., Meditate" /></label>
+        <menu>
+          <button value="cancel" class="ghost">Cancel</button>
+          <button id="save-settings" value="default" class="primary">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+
+
