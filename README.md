@@ -2,8 +2,6 @@
 
 A minimalist, framework-free productivity app where each day has a journal, tasks, and three configurable habit sliders, all linked to a monthly calendar.
 
-## Run
-- Open `index.html` in your browser.
 
 ## Features
 - Month calendar with day indicators for journal/habits
